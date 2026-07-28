@@ -1,0 +1,170 @@
+{
+  "info": {
+    "_postman_id": "fb77c40a-d3f7-4f4d-a803-45cb441f1b0c",
+    "name": "REC Doc Dif Man Service",
+    "description": "...",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52071111",
+    "_collection_link": "https://go.postman.co/collection/52071111-fb77c40a-d3f7-4f4d-a803-45cb441f1b0c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Obtener Store/CAC",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrlDocDifMan}}/doc-dif/store?user=REC7074",
+          "host": [
+            "{{baseUrlDocDifMan}}"
+          ],
+          "path": [
+            "doc-dif",
+            "store"
+          ],
+          "query": [
+            {
+              "key": "user",
+              "value": "REC7074",
+              "description": "Store del usuario logueado"
+            }
+          ]
+        },
+        "description": "Servicio para obtener Store/CAC del usuario logueado"
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Estados",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrlDocDifMan}}/doc-dif/status",
+          "host": [
+            "{{baseUrlDocDifMan}}"
+          ],
+          "path": [
+            "doc-dif",
+            "status"
+          ]
+        },
+        "description": "Servicio para obtener los estados disponibles"
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Usuarios por StoreId",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrlDocDifMan}}/doc-dif/user?storeId=TODOS",
+          "host": [
+            "{{baseUrlDocDifMan}}"
+          ],
+          "path": [
+            "doc-dif",
+            "user"
+          ],
+          "query": [
+            {
+              "key": "storeId",
+              "value": "TODOS",
+              "description": "Usar un storeId valido (COM,PIL,FLO...) o 'TODOS' para obtener todos los usuarios"
+            }
+          ]
+        },
+        "description": "Servicio para obtener los usuarios segun storeId"
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar Diferencias de Pago",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"storeId\": \"RIV\",\n  \"userId\": \"CAJEROAR1\",\n  \"statusId\": 0,\n  \"statusDesc\": \"TODOS\",\n  \"startDate\": \"01/01/2018\",\n  \"endDate\": \"03/04/2019\",\n  \"idDocDiff\": null,\n  \"sds\": null,\n  \"ticketNumber\": \"90256971\",\n  \"reimbursement\": null\n}"
+        },
+        "url": {
+          "raw": "{{baseUrlDocDifMan}}/doc-dif",
+          "host": [
+            "{{baseUrlDocDifMan}}"
+          ],
+          "path": [
+            "doc-dif"
+          ]
+        },
+        "description": "Consulta de diferencias de pago aplicando filtros obligatorios y exclusivos.\n\nReglas:\n- storeId, userId, statusId y statusDesc son obligatorios\n- Debe informarse exactamente UNO de: ticketNumber, sds o reimbursement\n- startDate y endDate son opcionales (formato dd/MM/yyyy)"
+      },
+      "response": []
+    },
+    {
+      "name": "Enviar Documento a Resultado",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrlDocDifMan}}/doc-dif/send-to-result?user=REC7074&userCac=RIV&docDifNumber=12345",
+          "host": [
+            "{{baseUrlDocDifMan}}"
+          ],
+          "path": [
+            "doc-dif",
+            "send-to-result"
+          ],
+          "query": [
+            {
+              "key": "user",
+              "value": "REC7074",
+              "description": "Usuario (max 12 caracteres)"
+            },
+            {
+              "key": "userCac",
+              "value": "RIV",
+              "description": "CAC del usuario (max 3 caracteres)"
+            },
+            {
+              "key": "docDifNumber",
+              "value": "12345",
+              "description": "Numero de documento de diferencia (max 10 caracteres)"
+            }
+          ]
+        },
+        "description": "Servicio para enviar un documento a resultado"
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
