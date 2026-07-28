@@ -1,0 +1,151 @@
+{
+  "info": {
+    "_postman_id": "2838c44d-445a-41e7-ab50-81f841a2833f",
+    "name": "REC Execution Plani Service",
+    "description": "...",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52071111",
+    "_collection_link": "https://go.postman.co/collection/52071111-2838c44d-445a-41e7-ab50-81f841a2833f?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Planificacion y Ejecuciones",
+      "item": [
+        {
+          "name": "Get Execution Planifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrlCobExec}}/execution-planification?startDate=01/04/2020&endDate=01/05/2020",
+              "host": [
+                "{{baseUrlCobExec}}"
+              ],
+              "path": [
+                "execution-planification"
+              ],
+              "query": [
+                {
+                  "key": "startDate",
+                  "value": "01/04/2020",
+                  "description": "Fecha inicio formato DD/MM/YYYY. Diferencia con endDate <= 31 dias"
+                },
+                {
+                  "key": "endDate",
+                  "value": "01/05/2020",
+                  "description": "Fecha fin formato DD/MM/YYYY. Diferencia con startDate <= 31 dias"
+                }
+              ]
+            },
+            "description": "Servicio para consultar las Planificaciones y ejecuciones"
+          },
+          "response": []
+        },
+        {
+          "name": "Consult Pending",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"01/04/2020\",\n  \"endDate\": \"01/05/2020\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrlCobExec}}/execution-planification/consult-pending",
+              "host": [
+                "{{baseUrlCobExec}}"
+              ],
+              "path": [
+                "execution-planification",
+                "consult-pending"
+              ]
+            },
+            "description": "Ejecuta Consultas Pendientes. Ejecuta el PL P_CONS_PENDIENTES_EXEC que envia las Consultas Pendientes por mail. Devuelve el nro de job generado."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Massive Planifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrlCobExec}}/execution-planification/massive-planification?startDate=01/04/2020&endDate=01/05/2020",
+              "host": [
+                "{{baseUrlCobExec}}"
+              ],
+              "path": [
+                "execution-planification",
+                "massive-planification"
+              ],
+              "query": [
+                {
+                  "key": "startDate",
+                  "value": "01/04/2020",
+                  "description": "Fecha inicio formato DD/MM/YYYY. Diferencia con endDate <= 91 dias"
+                },
+                {
+                  "key": "endDate",
+                  "value": "01/05/2020",
+                  "description": "Fecha fin formato DD/MM/YYYY. Diferencia con startDate <= 91 dias"
+                }
+              ]
+            },
+            "description": "Servicio para consultar las Planificaciones y ejecuciones masivas"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Massive Planifications",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"startRun\": \"20/03/2026\",\n      \"mobileLoad\": \"Y\",\n      \"mobileMaintenace\": \"N\",\n      \"mobileMasive\": \"Y\",\n      \"mobileCs\": \"N\",\n      \"mobileN\": \"N\",\n      \"mobileO\": \"N\",\n      \"mobileG\": \"N\",\n      \"mobileJ\": \"N\",\n      \"mobileT\": \"N\",\n      \"mobileH\": \"N\",\n      \"fixedLoad\": \"Y\",\n      \"fixedMaintenace\": \"N\",\n      \"fixedMasive\": \"Y\",\n      \"fixedN\": \"N\",\n      \"fixedO\": \"N\",\n      \"fixedG\": \"N\",\n      \"fixedJ\": \"N\",\n      \"fixedT\": \"N\",\n      \"fixedH\": \"N\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrlCobExec}}/execution-planification/massive-planification",
+              "host": [
+                "{{baseUrlCobExec}}"
+              ],
+              "path": [
+                "execution-planification",
+                "massive-planification"
+              ]
+            },
+            "description": "Servicio para editar las Planificaciones y ejecuciones masivas. No se editan los registros con fechas menores o iguales a hoy."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrlRecExec",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}

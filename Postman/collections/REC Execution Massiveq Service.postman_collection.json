@@ -1,0 +1,389 @@
+{
+  "info": {
+    "_postman_id": "11aa1a7a-90ee-43e3-83b2-2362af8f8113",
+    "name": "REC Execution Massiveq Service",
+    "description": "...",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52071111",
+    "_collection_link": "https://go.postman.co/collection/52071111-11aa1a7a-90ee-43e3-83b2-2362af8f8113?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Obtener Segmentos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrlExecMassiveq}}/massive-collection-queue/segment",
+          "host": [
+            "{{baseUrlExecMassiveq}}"
+          ],
+          "path": [
+            "massive-collection-queue",
+            "segment"
+          ]
+        },
+        "description": "Servicio para obtener los Segmentos"
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Ciclos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrlExecMassiveq}}/massive-collection-queue/cycle",
+          "host": [
+            "{{baseUrlExecMassiveq}}"
+          ],
+          "path": [
+            "massive-collection-queue",
+            "cycle"
+          ]
+        },
+        "description": "Servicio para obtener los Ciclos"
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Riesgos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrlExecMassiveq}}/massive-collection-queue/risk",
+          "host": [
+            "{{baseUrlExecMassiveq}}"
+          ],
+          "path": [
+            "massive-collection-queue",
+            "risk"
+          ]
+        },
+        "description": "Servicio para obtener los Riesgos"
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Unidades de Negocio",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrlExecMassiveq}}/massive-collection-queue/business-unit",
+          "host": [
+            "{{baseUrlExecMassiveq}}"
+          ],
+          "path": [
+            "massive-collection-queue",
+            "business-unit"
+          ]
+        },
+        "description": "Servicio para obtener las Unidades de Negocio"
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Tipos de Cuenta",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrlExecMassiveq}}/massive-collection-queue/account-type",
+          "host": [
+            "{{baseUrlExecMassiveq}}"
+          ],
+          "path": [
+            "massive-collection-queue",
+            "account-type"
+          ]
+        },
+        "description": "Servicio para obtener los Tipos de Cuenta"
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Servicio de Cuenta",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrlExecMassiveq}}/massive-collection-queue/service-account",
+          "host": [
+            "{{baseUrlExecMassiveq}}"
+          ],
+          "path": [
+            "massive-collection-queue",
+            "service-account"
+          ]
+        },
+        "description": "Servicio para obtener los Servicio de Cuenta"
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Negocio Cuenta",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrlExecMassiveq}}/massive-collection-queue/business-account",
+          "host": [
+            "{{baseUrlExecMassiveq}}"
+          ],
+          "path": [
+            "massive-collection-queue",
+            "business-account"
+          ]
+        },
+        "description": "Servicio para obtener los Negocio Cuenta"
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Acciones",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrlExecMassiveq}}/massive-collection-queue/action",
+          "host": [
+            "{{baseUrlExecMassiveq}}"
+          ],
+          "path": [
+            "massive-collection-queue",
+            "action"
+          ]
+        },
+        "description": "Servicio para obtener las Acciones"
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Historico",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrlExecMassiveq}}/massive-collection-queue/historical?since=01/04/2020&until=01/05/2020",
+          "host": [
+            "{{baseUrlExecMassiveq}}"
+          ],
+          "path": [
+            "massive-collection-queue",
+            "historical"
+          ],
+          "query": [
+            {
+              "key": "since",
+              "value": "01/04/2020",
+              "description": "Fecha desde (DD/MM/YYYY). Diferencia con 'until' <= 31 dias"
+            },
+            {
+              "key": "until",
+              "value": "01/05/2020",
+              "description": "Fecha hasta (DD/MM/YYYY). Diferencia con 'since' <= 31 dias"
+            }
+          ]
+        },
+        "description": "Servicio para obtener el Historico"
+      },
+      "response": []
+    },
+    {
+      "name": "Ejecutar Corrida Masiva",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrlExecMassiveq}}/massive-collection-queue/massive-run?fileName=pepe.txt",
+          "host": [
+            "{{baseUrlExecMassiveq}}"
+          ],
+          "path": [
+            "massive-collection-queue",
+            "massive-run"
+          ],
+          "query": [
+            {
+              "key": "fileName",
+              "value": "pepe.txt",
+              "description": "Debe terminar en .txt y no contener caracteres especiales"
+            }
+          ]
+        },
+        "description": "Servicio que ejecuta Corrida masiva segun archivo. Devuelve el nro de job generado"
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Pendientes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrlExecMassiveq}}/massive-collection-queue/pending",
+          "host": [
+            "{{baseUrlExecMassiveq}}"
+          ],
+          "path": [
+            "massive-collection-queue",
+            "pending"
+          ]
+        },
+        "description": "Servicio para obtener si hay pendientes"
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Consulta Principal",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrlExecMassiveq}}/massive-collection-queue/main-query?treatmentDate=30/04/2021&startDate=12/04/2021&cycle=&segment=&risk=&serviceAccount=CELU&action=&businessAccount=&businessUnit=&accountType=",
+          "host": [
+            "{{baseUrlExecMassiveq}}"
+          ],
+          "path": [
+            "massive-collection-queue",
+            "main-query"
+          ],
+          "query": [
+            {
+              "key": "treatmentDate",
+              "value": "30/04/2021",
+              "description": "Fecha en formato dd/MM/yyyy (requerido)"
+            },
+            {
+              "key": "startDate",
+              "value": "12/04/2021",
+              "description": "Fecha en formato dd/MM/yyyy (opcional)"
+            },
+            {
+              "key": "cycle",
+              "value": "",
+              "description": "Ciclo (opcional)"
+            },
+            {
+              "key": "segment",
+              "value": "",
+              "description": "Segmento (opcional)"
+            },
+            {
+              "key": "risk",
+              "value": "",
+              "description": "Riesgo (opcional)"
+            },
+            {
+              "key": "serviceAccount",
+              "value": "CELU",
+              "description": "Tipo de servicio (requerido)"
+            },
+            {
+              "key": "action",
+              "value": "",
+              "description": "Acción (opcional)"
+            },
+            {
+              "key": "businessAccount",
+              "value": "",
+              "description": "Negocio Cuenta (opcional)"
+            },
+            {
+              "key": "businessUnit",
+              "value": "",
+              "description": "Unidad de Negocio (opcional)"
+            },
+            {
+              "key": "accountType",
+              "value": "",
+              "description": "Tipo de Cuenta (opcional)"
+            }
+          ]
+        },
+        "description": "Servicio para obtener la consulta principal"
+      },
+      "response": []
+    },
+    {
+      "name": "Editar Fecha de Tratamiento",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\t\"treatmentDate\": \"30/04/2021\",\n\t\"newTreatmentDate\": \"30/04/2025\",\n\t\"startDate\": \"12/04/2021\",\n\t\"cycle\": \"\",\n\t\"segment\": \"\",\n\t\"risk\": \"\",\n\t\"serviceAccount\": \"CELU\",\n\t\"action\": \"\",\n\t\"businessAccount\": \"\",\n\t\"businessUnit\": \"\",\n\t\"accountType\": \"\",\n\t\"user\": \"user123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrlExecMassiveq}}/massive-collection-queue/edit-date",
+          "host": [
+            "{{baseUrlExecMassiveq}}"
+          ],
+          "path": [
+            "massive-collection-queue",
+            "edit-date"
+          ]
+        },
+        "description": "Servicio para editar la fecha de tratamiento"
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener URL Carga de Archivos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrlExecMassiveq}}/massive-collection-queue/load-file/url",
+          "host": [
+            "{{baseUrlExecMassiveq}}"
+          ],
+          "path": [
+            "massive-collection-queue",
+            "load-file",
+            "url"
+          ]
+        },
+        "description": "Servicio para obtener la URL al portal correspondiente para la carga de archivos"
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Parametro DIa",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrlExecMassiveq}}/massive-collection-queue/parameter-day",
+          "host": [
+            "{{baseUrlExecMassiveq}}"
+          ],
+          "path": [
+            "massive-collection-queue",
+            "parameter-day"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrlExecMassiveq",
+      "value": "localhost",
+      "type": "string"
+    }
+  ]
+}
